@@ -1,4 +1,4 @@
-<h1 align="center"><img src="app/icon.svg" width="40" height="40" alt="" align="middle"> Good Assembly</h1>
+<h1 align="center"><img src="app/icon.svg" width="40" height="40" alt="" align="top"> Good Assembly</h1>
 
 <p align="center"><strong>Simplify your workplace technology stack.</strong></p>
 
