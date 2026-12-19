@@ -172,7 +172,7 @@ export function ProcessMapChat({ chat, current, sources, onClose, onDismiss, onP
       {turns.map((turn, index) => <article className="map-chat-turn" key={index}>
         <UserMessage {...turn} />
         <div className="map-chat-reply">
-          <strong><Sparkles />Daywide</strong>
+          <strong><Sparkles />Good Assembly</strong>
           <p>{turn.reply}</p>
           {!!turn.suggestions?.length && <ol className="map-chat-ideas">
             {turn.suggestions.map((idea, i) => <li key={i}>

@@ -6,7 +6,7 @@ import { WorkflowError } from "@/lib/workflow";
 export async function POST(request: Request) {
   const actor = await currentActor();
   if (!actor) return Response.json({ error: "Sign in again to use skills." }, { status: 401 });
-  if (!allowsWebMutation(request)) return Response.json({ error: "Open Daywide directly to run a skill." }, { status: 403 });
+  if (!allowsWebMutation(request)) return Response.json({ error: "Open Good Assembly directly to run a skill." }, { status: 403 });
   if (Number(request.headers.get("content-length")) > 400_000)
     return Response.json({ error: "Shorten the source material and try again." }, { status: 413 });
   const input = skillRequest.safeParse(await request.json().catch(() => null));

@@ -24,11 +24,16 @@ async function checkFirstPaint(page: Page, check: () => Promise<void>) {
 test("the header shows a labelled assistant button without hovering", async ({ workspace: w, signIn }) => {
   const page = await signIn(w.worker);
   await page.goto("/tools");
-  const ask = page.getByRole("button", { name: "Ask Daywide", exact: true });
-  for (const width of [1280, 375, 320]) {
+  const ask = page.getByRole("button", { name: "Ask Good Assembly", exact: true });
+  for (const width of [1280, 561, 501, 411, 390, 375, 371, 320]) {
     await page.setViewportSize({ width, height: 800 });
     await expect(ask).toBeInViewport({ ratio: 1 });
-    await expect(ask).toHaveText(width === 320 ? "Ask" : "Ask Daywide", { useInnerText: true });
+    await expect(ask).toHaveText(width === 320 ? "Ask" : "Ask Good Assembly", { useInnerText: true });
+    if (width <= 900) {
+      const brand = await page.locator(".topbar .brand").boundingBox();
+      const actions = await page.locator(".workspace-header-actions").boundingBox();
+      expect(brand!.x + brand!.width).toBeLessThanOrEqual(actions!.x);
+    }
   }
   await ask.press("Enter");
   await expect(page.getByRole("button", { name: "Close AI chat" })).toBeVisible();
@@ -42,7 +47,7 @@ test("refresh keeps the saved navigation, assistant and form groups in place", a
   await page.getByRole("link", { name: "Work", exact: true }).click();
   const heading = page.getByRole("heading", { name: "Work queue" });
   await expect(heading).toBeVisible();
-  await button("Ask Daywide").click();
+  await button("Ask Good Assembly").click();
   await expect(button("Close AI chat")).toBeVisible();
   const position = await heading.boundingBox();
   const main = await page.getByRole("main").boundingBox();
@@ -53,7 +58,7 @@ test("refresh keeps the saved navigation, assistant and form groups in place", a
   });
   await expect(button("Collapse sidebar")).toBeVisible();
   await button("Close AI chat").click();
-  await expect(button("Ask Daywide")).toBeVisible();
+  await expect(button("Ask Good Assembly")).toBeVisible();
   await page.goto("/processes?view=manage");
   const group = page.getByRole("button", { name: new RegExp(w.people.name) });
   const wasOpen = await group.getAttribute("aria-expanded") === "true";

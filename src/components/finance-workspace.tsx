@@ -84,7 +84,7 @@ function FinanceFileField({ title, kind, period }: { title: string; kind: Financ
     <p className="field-hint" id={helpId}>Upload CSV, TSV, or Excel up to 2 MB. Use <code>{columns}</code> in the first row.
       For Excel, use values in one worksheet with these headers. Use one currency and up to two decimal places.</p>
     <p className="field-hint"><a className="text-link" href={`data:text/csv;charset=utf-8,${encodeURIComponent(financeExampleCsv(kind, period))}`}
-      download={`daywide-${kind}-example-${period}.csv`}>Download example CSV</a>. Replace the example rows with your own records before uploading.</p>
+      download={`good-assembly-${kind}-example-${period}.csv`}>Download example CSV</a>. Replace the example rows with your own records before uploading.</p>
   </>;
 }
 

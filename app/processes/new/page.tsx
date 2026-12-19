@@ -76,7 +76,7 @@ export default async function NewProcessPage({ searchParams }: PageProps<"/proce
             <span aria-hidden="true">→</span>
           </Link></li>}
         </ul>
-        <Link className="text-link request-start-import" href={startHref({ start: "import" }, "#import-process")}>Import a Daywide form</Link>
+        <Link className="text-link request-start-import" href={startHref({ start: "import" }, "#import-process")}>Import a Good Assembly form</Link>
       </section>
     </div>
   </Shell>;

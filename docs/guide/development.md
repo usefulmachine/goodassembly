@@ -1,4 +1,4 @@
-[Daywide](../../README.md) / [Guides](README.md)
+[Good Assembly](../../README.md) / [Guides](README.md)
 
 # Development and verification
 

@@ -2,12 +2,12 @@ import { test, expect } from "./fixtures";
 
 test("production sign-in and the account menu omit development impersonation", async ({ workspace: w, signIn, page }) => {
   await page.goto("/login");
-  await expect(page).toHaveTitle("Daywide");
-  await expect(page.locator(".brand")).toHaveText("Daywide");
-  await expect(page.getByRole("heading", { name: "Sign in to Daywide", exact: true })).toBeVisible();
+  await expect(page).toHaveTitle("Good Assembly");
+  await expect(page.locator(".brand")).toHaveText("Good Assembly");
+  await expect(page.getByRole("heading", { name: "Sign in to Good Assembly", exact: true })).toBeVisible();
   await expect(page.getByRole("combobox", { name: "Test profile", exact: true })).toHaveCount(0);
   const member = await signIn(w.worker);
-  await expect(member.getByRole("link", { name: "Daywide home", exact: true })).toBeVisible();
+  await expect(member.getByRole("link", { name: "Good Assembly home", exact: true })).toBeVisible();
   await member.getByRole("button", { name: "Account options", exact: true }).click();
   const menu = member.getByRole("region", { name: "Account options", exact: true });
   await expect(menu.getByText(w.worker.name, { exact: true })).toBeVisible();

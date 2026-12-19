@@ -1,8 +1,8 @@
-# Daywide HR v0.1 · Onboarding
+# Good Assembly HR v0.1 · Onboarding
 
 [Watch the 77-second walkthrough](v0.1.mp4) · [Read timed captions](v0.1.srt)
 
-**Priya can see that Alex completed Jamie’s equipment check.** She creates a four-task plan from Home, assigns that check to Alex and keeps three tasks. Alex opens Work, checks the starter’s name and marks the task complete. Priya refreshes the plan and sees one of four done. The completion records Alex’s action. Daywide does not check physical equipment or provision accounts.
+**Priya can see that Alex completed Jamie’s equipment check.** She creates a four-task plan from Home, assigns that check to Alex and keeps three tasks. Alex opens Work, checks the starter’s name and marks the task complete. Priya refreshes the plan and sees one of four done. The completion records Alex’s action. Good Assembly does not check physical equipment or provision accounts.
 
 ## Where the experience needs work
 

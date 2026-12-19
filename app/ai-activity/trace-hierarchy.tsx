@@ -14,7 +14,7 @@ export function displaySpans(row: AiActivity): DisplaySpan[] {
   const providerCount = row.spans.filter(({ kind }) => kind === "provider").length;
   let providerIndex = 0;
   return [
-    { id: 0, parentId: -1, kind: "operation", label: "Daywide operation",
+    { id: 0, parentId: -1, kind: "operation", label: "Good Assembly operation",
       offsetMs: 0, durationMs: row.durationMs, status: row.status },
     ...row.spans.map((span) => ({
       ...span,

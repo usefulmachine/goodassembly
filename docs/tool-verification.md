@@ -60,7 +60,7 @@ The hiring manager's queue contained only the two assigned profiles. Direct acce
 
 The outsider saw only the shared Organisation chart and Employee list in Tools. Direct reads of a candidate, Payroll batch, Finance ledger, Operations documents, HR plan and Operations actions were all denied. An ordinary directory reader saw the active fictional directory person without account email addresses or directory administration controls.
 
-The payment test recorded an invented external-payment reference in Daywide. It did not initiate a bank transfer. Recruitment did not send candidate emails or make an automatic hiring decision. Directory archiving did not create or remove an account.
+The payment test recorded an invented external-payment reference in Good Assembly. It did not initiate a bank transfer. Recruitment did not send candidate emails or make an automatic hiring decision. Directory archiving did not create or remove an account.
 
 ## Saved-record and file checks
 

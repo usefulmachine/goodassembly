@@ -1,4 +1,4 @@
-"""Fixed local DuckDB operations used by Daywide's governed table preview."""
+"""Fixed local DuckDB operations used by Good Assembly's governed table preview."""
 
 import json
 import re

@@ -33,6 +33,6 @@ try {
     return server;
   });
 } catch (error) {
-  console.error(error instanceof Error ? error.message : "Could not start the Daywide MCP server.");
+  console.error(error instanceof Error ? error.message : "Could not start the Good Assembly MCP server.");
   process.exitCode = 1;
 }

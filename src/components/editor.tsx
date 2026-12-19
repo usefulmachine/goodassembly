@@ -230,7 +230,7 @@ export function ProcessEditor({ initial, accounts, service, canPublish, aiAvaila
     const url = URL.createObjectURL(new Blob([content], { type: "application/json" }));
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `${(draft.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "process")}.daywide.json`;
+    anchor.download = `${(draft.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "process")}.good-assembly.json`;
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 0);
   }
@@ -238,13 +238,13 @@ export function ProcessEditor({ initial, accounts, service, canPublish, aiAvaila
   async function importDefinition(file: File | undefined) {
     if (!file) return;
     if (file.size > 256_000) {
-      report("Choose a Daywide JSON definition smaller than 256 KB.");
+      report("Choose a Good Assembly JSON definition smaller than 256 KB.");
       return;
     }
     try {
       const parsed = processFileSchema.safeParse(JSON.parse(await file.text()));
       if (!parsed.success) {
-        report("This file is not a valid Daywide process definition. Check the file and try again.");
+        report("This file is not a valid Good Assembly process definition. Check the file and try again.");
         return;
       }
       if (Boolean(parsed.data.definition.service) !== Boolean(draft.service)) {
@@ -260,7 +260,7 @@ export function ProcessEditor({ initial, accounts, service, canPublish, aiAvaila
       setError("");
       setNotice("Definition imported.");
     } catch {
-      report("Could not read this JSON file. Choose a Daywide process definition and try again.");
+      report("Could not read this JSON file. Choose a Good Assembly process definition and try again.");
     }
   }
 
@@ -456,7 +456,7 @@ export function ProcessEditor({ initial, accounts, service, canPublish, aiAvaila
         {!input.id && <section className="editor-section" aria-label="Starting point">
           <div className="editor-source">
             {showStartOptions ? <h2>Starting point</h2> :
-              <p>{processTemplates.find((template) => template.id === selectedTemplate)?.title ?? { template: "Templates", blank: "Blank form", import: "Daywide file", ai: "AI draft" }[startMode]}</p>}
+              <p>{processTemplates.find((template) => template.id === selectedTemplate)?.title ?? { template: "Templates", blank: "Blank form", import: "Good Assembly file", ai: "AI draft" }[startMode]}</p>}
             <button type="button" className="button button-text" aria-expanded={showStartOptions} aria-controls="draft-source-options"
               onClick={() => setShowStartOptions(!showStartOptions)}>{showStartOptions ? "Hide options" : "Change starting point"}</button>
           </div>
@@ -476,8 +476,8 @@ export function ProcessEditor({ initial, accounts, service, canPublish, aiAvaila
           </div>
         </section>}
         {(input.id || startMode === "import") && <details id="import-process" className="editor-section editor-ai" open={!input.id}>
-          <summary>Import a Daywide form</summary>
-          <label>Daywide JSON file
+          <summary>Import a Good Assembly form</summary>
+          <label>Good Assembly JSON file
             <input type="file" accept=".json,application/json" onChange={(event) => {
               const file = event.target.files?.[0];
               event.target.value = "";

@@ -13,7 +13,7 @@ export async function GET(request: Request) {
   const rows = caseRowsForWork(actor, cases, filters);
   return new Response(caseCsv(rows), { headers: {
     "Content-Type": "text/csv; charset=utf-8",
-    "Content-Disposition": `attachment; filename="daywide-${filters.view}-cases.csv"`,
+    "Content-Disposition": `attachment; filename="good-assembly-${filters.view}-cases.csv"`,
     "Cache-Control": "private, no-store",
     "X-Content-Type-Options": "nosniff",
   } });

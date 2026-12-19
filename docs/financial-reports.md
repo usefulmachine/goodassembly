@@ -37,7 +37,7 @@ Select a month in the trend to move the reporting window. Expand **By organisati
 
 Each Finance department with Financial reports has one shared **Executive dashboard** in **Objects**. Opening it from **Finance → Financial reports** shows the same layout. You can search Objects by its published title.
 
-**Refresh data** recalculates the report from the ledger and approved budgets already in Daywide. It keeps your selected month and cost centre, honours signed budgets and uses the latest account mappings unless you selected a specific version. The refresh time appears in UTC. Refresh runs on demand, without an AI call, external import or schedule.
+**Refresh data** recalculates the report from the ledger and approved budgets already in Good Assembly. It keeps your selected month and cost centre, honours signed budgets and uses the latest account mappings unless you selected a specific version. The refresh time appears in UTC. Refresh runs on demand, without an AI call, external import or schedule.
 
 Department administrators can change the shared layout.
 

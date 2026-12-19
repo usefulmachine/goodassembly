@@ -40,7 +40,7 @@ function Calculation({data,source,analysis}:ReportAnswer) {
       <dt>Calculation</dt><dd>{source.kind==="expenses"
         ? "Sum actuals and recorded budgets by "+fieldNames[d.group].toLowerCase()+". Variance is actuals minus budget."
         : "Count each matching record once by "+fieldNames[d.group].toLowerCase()+"."}</dd>
-      {analysis && <><dt>AI review</dt><dd>Reviewed the totals and {analysis.groupsReviewed} of {data.rows.length} groups in report order. Daywide checked the cited figures against the latest results.</dd></>}
+      {analysis && <><dt>AI review</dt><dd>Reviewed the totals and {analysis.groupsReviewed} of {data.rows.length} groups in report order. Good Assembly checked the cited figures against the latest results.</dd></>}
       <dt>Order</dt><dd>{fieldNames[d.sort]}{d.sort!=="name" ? " · "+fieldNames[d.measure] : ""}</dd>
       <dt>Coverage</dt><dd>{data.note} {d.constraints.limit!==null && "Totals only include groups kept after sorting."}</dd>
     </dl>

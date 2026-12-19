@@ -5,7 +5,7 @@ import "./workspace.css";
 import "./maps.css";
 
 export const metadata: Metadata = {
-  title: { default: "Daywide", template: "%s | Daywide" },
+  title: { default: "Good Assembly", template: "%s | Good Assembly" },
   description: "Map processes, manage requests and work across departments in one AI-assisted workspace.",
 };
 

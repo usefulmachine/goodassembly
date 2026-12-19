@@ -26,9 +26,9 @@ export function EmployeeAddActions({teams, managers}: {teams: string[]; managers
     select(id);
   }, [select]);
   return <>
-    <WorkspaceDialog title="Create a Daywide account" dialogRef={account} className="employee-add-dialog"
+    <WorkspaceDialog title="Create a Good Assembly account" dialogRef={account} className="employee-add-dialog"
       triggerLabel={<><KeyRound size={16} aria-hidden="true" />Create account</>}
-      subtitle="Give someone sign-in access and choose their role in Daywide."
+      subtitle="Give someone sign-in access and choose their role in Good Assembly."
       onDismiss={() => resetAccount(key => key + 1)}>
       <AccountForm key={accountKey} managers={managers.filter((m): m is Manager & {email: string} => Boolean(m.email))}
         onCreated={accountCreated} />

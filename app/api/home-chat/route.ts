@@ -69,7 +69,7 @@ async function answerChat(request: Request,onReview?:(groups:number)=>void) {
   if (request.headers.get("sec-fetch-site") === "cross-site" || (multipart && !allowsWebMutation(request)))
     return new Response(null, { status: 403 });
   if (multipart && request.headers.get("x-workshape-chat-actor") !== actor.id)
-    return Response.json({ error: "Your chat account changed. Reload Daywide before attaching files." },
+    return Response.json({ error: "Your chat account changed. Reload Good Assembly before attaching files." },
       { status: 409, headers: privateReply });
   try {
     const upload = multipart ? await readChatFileUpload(request, contentType) : undefined;
@@ -154,7 +154,7 @@ async function answerChat(request: Request,onReview?:(groups:number)=>void) {
   } catch (error) {
     if (error instanceof WorkflowError) return Response.json({ error: error.message }, { status: error.status, headers: privateReply });
     const status = APICallError.isInstance(error) ? error.statusCode : undefined;
-    console.error("Daywide home chat failed.", { status: status ?? "unavailable" });
+    console.error("Good Assembly home chat failed.", { status: status ?? "unavailable" });
     const message = status === 401 || status === 403
       ? "The AI provider rejected the API key or model access. Check the provider settings."
       : status === 429 ? "The AI provider returned a usage limit error. Check provider usage or try again later."

@@ -327,8 +327,8 @@ function verify(dir: string) {
     assert.equal(run.manual.length, 4);
   }
   const report = [
-    "# Daywide workflow check",
-    "This local simulation used four fictional profiles in Demo Operations, Demo People and Demo Finance. Approvals, receipt, handoffs and elapsed time were simulated. The script coordinates the tools through Daywide operations. No external orders or messages were sent.",
+    "# Good Assembly workflow check",
+    "This local simulation used four fictional profiles in Demo Operations, Demo People and Demo Finance. Approvals, receipt, handoffs and elapsed time were simulated. The script coordinates the tools through Good Assembly operations. No external orders or messages were sent.",
     "## Verified after reopening SQLite",
     "| Journey | Saved result |\n|---|---|\n" + [
       "| Document review → Knowledge base | One published KIT-042 procedure. Administrators can trace it to starter-kit.txt v1. Readers receive the published article only. |",

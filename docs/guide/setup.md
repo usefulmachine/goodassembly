@@ -1,4 +1,4 @@
-[Daywide](../../README.md) / [Guides](README.md)
+[Good Assembly](../../README.md) / [Guides](README.md)
 
 # Setup and administration
 
@@ -13,24 +13,24 @@ npm ci
 npm run dev
 ```
 
-Open [Daywide on localhost](http://127.0.0.1:3000), choose **Admin** under **Test profile** and select **Continue as test profile**. Try **Tools → Organisation chart** to explore the directory, or start a draft with the **Flexible work** template under **Request forms**. You can explore these features without an AI key.
+Open [Good Assembly on localhost](http://127.0.0.1:3000), choose **Admin** under **Test profile** and select **Continue as test profile**. Try **Tools → Organisation chart** to explore the directory, or start a draft with the **Flexible work** template under **Request forms**. You can explore these features without an AI key.
 
 > **Local development only.** The fictional profiles share a database and keep their changes. Use a separate `WORKSHAPE_DB` for testing and keep the development server on loopback. See [Test with multiple roles](#test-with-multiple-roles).
 
 ## Storage and AI provider
 
-Daywide was previously called Workshape. Existing installations keep their `WORKSHAPE_*` settings, database paths, sign-in sessions and MCP configuration. Daywide can still open existing process and map exports.
+Good Assembly was previously called Daywide and, before that, Workshape. Existing installations keep their `WORKSHAPE_*` settings, database paths, sign-in sessions and MCP configuration. Good Assembly can still open existing process and map exports.
 
-By default, Daywide creates an empty SQLite database at `data/workshape.sqlite`. Set `WORKSHAPE_DB` to use a different file.
+By default, Good Assembly creates an empty SQLite database at `data/workshape.sqlite`. Set `WORKSHAPE_DB` to use a different file.
 
 ### Connect the AI provider
 
 The server uses `gpt-6.2-sol` by default. Set `OPENAI_MODEL` to select another model that supports structured output. Set `OPENAI_API_KEY` on the server, or have the signed-in function owner add or replace the provider key in **Account → Administration**.
 
 - **Local development.** The loopback launcher creates a private encryption key beside the SQLite file. The development command trusts the operating system certificate store so AI calls work on managed networks that use a private certificate authority.
-- **Deployment.** Set `WORKSHAPE_CREDENTIAL_KEY` to a 32-byte base64 value before adding a key in the UI. You can generate one with `openssl rand -base64 32`. Daywide encrypts the saved provider key in SQLite. Back up the encryption key securely with the database. Losing or changing it makes the saved provider key unusable.
+- **Deployment.** Set `WORKSHAPE_CREDENTIAL_KEY` to a 32-byte base64 value before adding a key in the UI. You can generate one with `openssl rand -base64 32`. Good Assembly encrypts the saved provider key in SQLite. Back up the encryption key securely with the database. Losing or changing it makes the saved provider key unusable.
 
-The function owner can set the default, fast, and reasoning model IDs under **Administration → AI provider → Model routing**. A blank field inherits `OPENAI_MODEL`, `OPENAI_FAST_MODEL`, or `OPENAI_REASONING_MODEL` from the server. The built-in fast and reasoning models are `gpt-6-luna` and `gpt-6.3-astra`. If you override the default model, unconfigured tiers inherit that override. The fast tier handles short direct questions, table descriptions, and prompt checks. The reasoning tier handles involved chat requests, app drafts, and prompt rewrites. All tiers use the configured OpenAI provider and need structured-output support. If a routed model returns a 404, Daywide tries the default once within the same request budget. **AI Activity** shows the model that handled the turn, and the evaluation view filters guidance by model.
+The function owner can set the default, fast, and reasoning model IDs under **Administration → AI provider → Model routing**. A blank field inherits `OPENAI_MODEL`, `OPENAI_FAST_MODEL`, or `OPENAI_REASONING_MODEL` from the server. The built-in fast and reasoning models are `gpt-6-luna` and `gpt-6.3-astra`. If you override the default model, unconfigured tiers inherit that override. The fast tier handles short direct questions, table descriptions, and prompt checks. The reasoning tier handles involved chat requests, app drafts, and prompt rewrites. All tiers use the configured OpenAI provider and need structured-output support. If a routed model returns a 404, Good Assembly tries the default once within the same request budget. **AI Activity** shows the model that handled the turn, and the evaluation view filters guidance by model.
 
 ## Accounts and access
 
@@ -52,7 +52,7 @@ Anyone can change their own password in **My account** after signing in. This si
 
 ### Test with multiple roles
 
-With `npm run dev`, the login page includes a **Test profile** dropdown for four fictional profiles: Admin, HR reviewer, Manager, and Employee. Choose one and select **Continue as test profile**. The avatar at the bottom of the sidebar opens the same dropdown, so you can switch without signing out. The avatar menu labels the active identity **Local test**. Daywide records actions under that profile. Switching replaces and revokes the previous browser session. The profiles keep their own records and ordinary role permissions; this does not grant department or Recruitment tool access. Assign those memberships separately when setting up a test department. Password sign-in remains available.
+With `npm run dev`, the login page includes a **Test profile** dropdown for four fictional profiles: Admin, HR reviewer, Manager, and Employee. Choose one and select **Continue as test profile**. The avatar at the bottom of the sidebar opens the same dropdown, so you can switch without signing out. The avatar menu labels the active identity **Local test**. Good Assembly records actions under that profile. Switching replaces and revokes the previous browser session. The profiles keep their own records and ordinary role permissions; this does not grant department or Recruitment tool access. Assign those memberships separately when setting up a test department. Password sign-in remains available.
 
 This launcher works only in development with `WORKSHAPE_DEV_LAUNCHER=1` (set by `npm run dev`), a loopback request, and no `WORKSHAPE_PUBLIC_URL`. Production, public hosts, and requests forwarded from non-loopback addresses do not expose or accept development profile sign-in.
 
@@ -68,4 +68,4 @@ Use a persistent database location for a deployed pilot. The backup command make
 npm run backup -- /secure/backups/workshape-2026-11-28.sqlite
 ```
 
-To restore, stop every Daywide process, keep a copy of the current database files, then copy the chosen backup to the path set by `WORKSHAPE_DB` (or `data/workshape.sqlite`). Remove any old `-wal` and `-shm` files at that destination before restarting. Restore the database and its surrounding access controls together; a backup contains account and case data.
+To restore, stop every Good Assembly process, keep a copy of the current database files, then copy the chosen backup to the path set by `WORKSHAPE_DB` (or `data/workshape.sqlite`). Remove any old `-wal` and `-shm` files at that destination before restarting. Restore the database and its surrounding access controls together; a backup contains account and case data.

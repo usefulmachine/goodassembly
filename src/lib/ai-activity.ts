@@ -53,7 +53,7 @@ function recordActivity(input: {
         input.promptPilotEventId ?? null);
     return input.id;
   } catch {
-    console.error("Daywide AI activity recording failed.");
+    console.error("Good Assembly AI activity recording failed.");
     return null;
   }
 }

@@ -1,4 +1,4 @@
-# Daywide Finance v0.1 · November close
+# Good Assembly Finance v0.1 · November close
 
 [Watch the walkthrough (1 min 41 sec)](v0.1.mp4) · [Read the timed captions](v0.1.srt) · [Run the test scenarios](scenarios.md)
 
@@ -21,7 +21,7 @@
 | Priority | Observed behaviour | Proposed change and acceptance check |
 | --- | --- | --- |
 | 1 · Make the close status reliable | [The warning remains after resolution](warning.png). The sign-off section lists general requirements but gives no live count. | Show outstanding items with links to each review. Recheck the current period after resolution. With two reviews, resolving one leaves one blocker. Resolving the last clears that warning without losing the sign-off note. The server still checks on submit. |
-| 2 · Keep the review tied to the figures | The comparison row has no direct action. Maya enters Travel and OPS twice. In a separate run, a member typed **Travle**. Daywide saved it and listed it in Work. The manual review had no link back to its journal. | Offer **View postings** and **Explain variance** from a comparison row. Carry period, account, cost centre and journal reference into an editable draft. Let reviewers reopen the source. Suggest valid combinations and flag unmatched entries before saving, with a deliberate path for genuine exceptions. |
+| 2 · Keep the review tied to the figures | The comparison row has no direct action. Maya enters Travel and OPS twice. In a separate run, a member typed **Travle**. Good Assembly saved it and listed it in Work. The manual review had no link back to its journal. | Offer **View postings** and **Explain variance** from a comparison row. Carry period, account, cost centre and journal reference into an editable draft. Let reviewers reopen the source. Suggest valid combinations and flag unmatched entries before saving, with a deliberate path for genuine exceptions. |
 | 3 · Keep row identity visible on phones | At 375 px the comparison had 309 px available for a 760 px table. [Initially the amounts are cut off](mobile.png). [Scrolling to Variance hides the account](shift.png). | Keep the account and centre alongside the variance in a compact row. Expand for actual, budget and forecast. Test with two centres sharing an account and with keyboard focus in the table. |
 | 4 · Make the manual route obvious | Home and the ledger both direct Maya to an HR function owner for AI setup. She can complete the entire task manually. | Keep the setup advice near the AI action. Lead with the available Finance action. Measure whether first-time users can start without asking for provider access. |
 

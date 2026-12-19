@@ -79,7 +79,7 @@ export async function resolveAgentProposal(agentId: string, runId: string,
 
 function message(error: unknown) {
   if (error instanceof WorkflowError) return error.message;
-  console.error("Daywide could not complete a server action.");
+  console.error("Good Assembly could not complete a server action.");
   return "The operation could not be completed. Try again.";
 }
 
@@ -156,7 +156,7 @@ export async function changeOwnPassword(_state: ActionState, data: FormData): Pr
     changePassword(actor, String(data.get("currentPassword") ?? ""), nextPassword);
   } catch (error) {
     if (error instanceof PasswordError) return { error: error.message };
-    console.error("Daywide could not change an account password.");
+    console.error("Good Assembly could not change an account password.");
     return { error: "The password could not be changed. Try again." };
   }
   (await cookies()).delete(sessionCookie);

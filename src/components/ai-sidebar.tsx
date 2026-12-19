@@ -41,21 +41,14 @@ const AssistantContext = createContext<{
   startNewChat: () => boolean;
 } | null>(null);
 
-function AssistantMark() {
-  return <svg className="ai-assistant-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M5.5 15a6.5 6.5 0 0 1 13 0Z" />
-    <path d="M3 18.5h18M12 3v2M4 6.5 5.5 8m13 0L20 6.5" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" />
-  </svg>;
-}
-
 export function AiHome() {
   return useContext(AssistantContext)?.homePanel ?? null;
 }
 
 // Only the brand starts fresh. Ordinary Home navigation keeps the current conversation.
-export function DaywideHomeLink({actorId}:{actorId?:string}) {
+export function BrandHomeLink({actorId}:{actorId?:string}) {
   const assistant=useContext(AssistantContext);
-  return <Link href="/" aria-label="Daywide home" aria-disabled={assistant?.pending} title={assistant?.pending ? "Wait for the reply before starting a new chat" : actorId ? "Daywide home · New chat" : "Daywide home"}
+  return <Link href="/" aria-label="Good Assembly home" aria-disabled={assistant?.pending} title={assistant?.pending ? "Wait for the reply before starting a new chat" : actorId ? "Good Assembly home · New chat" : "Good Assembly home"}
     onNavigate={event=>{
       if (!actorId) return;
       // Processes has a separate composer, but shares the account's workspace chat store.
@@ -82,14 +75,14 @@ export function MapChatLinks({ actorId, onOpen }: { actorId: string; onOpen: () 
   </details>;
 }
 
-export function AskDaywideButton({ compact = false }: { compact?: boolean }) {
+export function AskAssistantButton({ compact = false }: { compact?: boolean }) {
   const assistant = useContext(AssistantContext);
   if (!assistant) return null;
-  return <button type="button" className={compact ? "ai-sidebar-toggle" : "button button-secondary ask-daywide-button"}
-    aria-label={compact ? "Ask Daywide" : undefined} aria-expanded={assistant.open} aria-controls="ai-sidebar"
+  return <button type="button" className={compact ? "ai-sidebar-toggle" : "button button-secondary ask-assistant-button"}
+    aria-label={compact ? "Ask Good Assembly" : undefined} aria-expanded={assistant.open} aria-controls="ai-sidebar"
     onClick={(event) => assistant.toggle(event.currentTarget)}>
-    <span className="ai-sidebar-sparkle" aria-hidden="true"><AssistantMark /></span>
-    <span>Ask<span className="ai-toggle-full-label"> Daywide</span></span>
+    <Sparkles className="ai-sidebar-sparkle" size={18} aria-hidden="true" />
+    <span>Ask<span className="ai-toggle-full-label"> Good Assembly</span></span>
   </button>;
 }
 
@@ -111,9 +104,9 @@ export function ExplainReportButton({context,disabled}:{context:ReportContext;di
 export function AskAboutTableButton({ model, title, disabled }: ChatTable & { disabled?: boolean }) {
   const assistant = useContext(AssistantContext);
   if (!assistant) return null;
-  return <button type="button" className="button button-secondary ask-daywide-button" aria-controls="ai-sidebar" aria-label="Ask about this table"
+  return <button type="button" className="button button-secondary ask-assistant-button" aria-controls="ai-sidebar" aria-label="Ask about this table"
     disabled={disabled || assistant.pending} onClick={(event) => assistant.openTable({ model, title }, event.currentTarget)}>
-    <span className="ai-sidebar-sparkle" aria-hidden="true"><AssistantMark /></span><span>Ask<span className="ask-table-full-label"> about this table</span></span>
+    <Sparkles className="ai-sidebar-sparkle" size={18} aria-hidden="true" /><span>Ask<span className="ask-table-full-label"> about this table</span></span>
   </button>;
 }
 
@@ -573,7 +566,7 @@ export function AiWorkspace({ actorId, canCreate, canConfigureAi, aiAvailable, c
     onClick={()=>void sendMessage({kind:"analysis",text:"Analyse my data and show me what stands out."})}>
     <Sparkles size={16} aria-hidden="true"/>Analyse my data</button>;
   const starters=reportsOpen && <ReportStarters choose={chooseReport} disabled={pending}/>;
-  const panel = <dialog ref={panelRef} id="ai-sidebar" className={`ai-sidebar${home ? " ai-home" : ""}`} open={home || undefined} aria-label="Ask Daywide"
+  const panel = <dialog ref={panelRef} id="ai-sidebar" className={`ai-sidebar${home ? " ai-home" : ""}`} open={home || undefined} aria-label="Ask Good Assembly"
       data-empty={empty} suppressHydrationWarning
       onCancel={(event) => { if (event.target === event.currentTarget) { event.preventDefault(); dismissWithEscape(); } }}
       onKeyDown={(event) => {
@@ -665,7 +658,7 @@ export function AiWorkspace({ actorId, canCreate, canConfigureAi, aiAvailable, c
                 tabIndex={message.role === "user" && message.turnId ? -1 : undefined}
                 data-highlighted={Boolean(highlightedTurn && message.turnId === highlightedTurn.id)}>
                 <div className="ai-sidebar-turn"><strong className={message.role==="user" && !message.table && !message.failed && !(message===sent && error) ? "sr-only" : undefined}>
-                  {message.role === "user" ? "You" : "Daywide"}{message.role === "user" && message.table && <small> · {message.table.title}</small>}
+                  {message.role === "user" ? "You" : "Good Assembly"}{message.role === "user" && message.table && <small> · {message.table.title}</small>}
                   {(message.failed || message === sent && error) && <small> · Reply failed</small>}
                   {message.workspaceHandoff && <small> · Workspace handoff</small>}
                   {message.promptPilot && <small> · Prompt pilot</small>}</strong>
@@ -725,7 +718,7 @@ export function AiWorkspace({ actorId, canCreate, canConfigureAi, aiAvailable, c
                             {message.checks.reply === "failed" && <li>Some reply options could not be verified.</li>}
                             {message.checks.appLinks !== "skipped" && <li>{message.checks.appLinks === "passed" ?
                               "Published app links verified." : message.namedAppLinkCorrected ?
-                                "Daywide replaced an app link that didn’t match your request." : "An unavailable app link was removed."}</li>}
+                                "Good Assembly replaced an app link that didn’t match your request." : "An unavailable app link was removed."}</li>}
                             {message.checks.workspaceActions !== "skipped" && <li>{message.checks.workspaceActions === "passed" ?
                               "Suggested workspace actions verified." : "An unavailable workspace action was removed."}</li>}
                           </ul>
@@ -808,7 +801,7 @@ export function AiWorkspace({ actorId, canCreate, canConfigureAi, aiAvailable, c
         </>}
         {!table && !files.length && starters}
         <form onSubmit={(event) => { event.preventDefault(); void sendMessage(); }}>
-          <label className="sr-only" htmlFor="ai-sidebar-input">Message Daywide</label>
+          <label className="sr-only" htmlFor="ai-sidebar-input">Message Good Assembly</label>
           <textarea id="ai-sidebar-input" ref={inputRef} autoFocus={home} rows={1} maxLength={1000} value={draftInFlight ? "" : draft}
             aria-describedby="ai-sidebar-hint"
             onChange={(event) => {setReportsOpen(false);chat.update({ draft: event.target.value, draftInFlight: false });}}
@@ -839,7 +832,7 @@ export function AiWorkspace({ actorId, canCreate, canConfigureAi, aiAvailable, c
           </button>
         </form>
         {!table && !files.length && (reportsOpen || !conversation.length) &&
-          <small className="aq-privacy"><ShieldCheck size={14} aria-hidden="true"/>AI reviews totals and up to 20 groups. Group names and records stay in Daywide.</small>}
+          <small className="aq-privacy"><ShieldCheck size={14} aria-hidden="true"/>AI reviews totals and up to 20 groups. Group names and records stay in Good Assembly.</small>}
         {home && !conversation.length && !table && <div className="home-shortcuts">
           {analyseButton}
           <MapDraftLink actorId={actorId} brief={{ description: draft, files: queuedFiles }}><Workflow size={16} /> Map a process</MapDraftLink>

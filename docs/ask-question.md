@@ -1,8 +1,8 @@
-# Ask about reports in Ask Daywide
+# Ask about reports in Ask Good Assembly
 
-Choose **Analyse my data** on the [welcome screen](ask-question/home.png), or type a question in the usual **Message Daywide** box on Home or in the sidebar. For example, ask “How much did we spend in November?” and then “Break that down by account.” The chart, sources and follow-up appear in the same conversation. You can go straight back to asking about other work.
+Choose **Analyse my data** on the [welcome screen](ask-question/home.png), or type a question in the usual **Message Good Assembly** box on Home or in the sidebar. For example, ask “How much did we spend in November?” and then “Break that down by account.” The chart, sources and follow-up appear in the same conversation. You can go straight back to asking about other work.
 
-Choose [Explain this report](ask-question/in-report.png) in the [AI report builder](report-builder.md) or on the current Finance expense dashboard to discuss the report you are viewing. **Explore reports** opens saved reports and quick questions beside the message box. **Tools → Ask a question** opens Ask Daywide on Home.
+Choose [Explain this report](ask-question/in-report.png) in the [AI report builder](report-builder.md) or on the current Finance expense dashboard to discuss the report you are viewing. **Explore reports** opens saved reports and quick questions beside the message box. **Tools → Ask a question** opens Ask Good Assembly on Home.
 
 The assistant uses the configured model to interpret your question and choose a source, measure, grouping and chart. For a broad request like [“Do some analysis on my data”](ask-question/overview.png), it starts with the report in view or picks a useful breakdown from an accessible source. If the assistant has already offered alternatives, you can say “go ahead” to let it choose a starting point. It asks for clarification when a change in scope needs your decision. For example, [a personal spending question](ask-question/personal.png) needs clarification because department ledgers do not identify individual purchasers. If several departments offer the same source, choose one in the reply.
 
@@ -19,9 +19,9 @@ In this fictional example, a Finance user asks where spending exceeded the Novem
 
 ## How the analysis works
 
-Daywide checks the model’s proposed query against the signed-in user’s current permissions and the supported report fields. It calculates the values locally. The configured reasoning model then reviews the totals and the first 20 groups in report order, or all groups if fewer. It chooses what to highlight and suggests follow-up questions. Selecting a suggestion sends another question. Nothing is saved or published to the report.
+Good Assembly checks the model’s proposed query against the signed-in user’s current permissions and the supported report fields. It calculates the values locally. The configured reasoning model then reviews the totals and the first 20 groups in report order, or all groups if fewer. It chooses what to highlight and suggests follow-up questions. Selecting a suggestion sends another question. Nothing is saved or published to the report.
 
-Daywide inserts the cited numbers and group names from the report, checks the current data and permissions again, and rejects invalid references. A changed report may require a retry. Review the interpretation against the source, especially when the report contains more groups than the model reviewed.
+Good Assembly inserts the cited numbers and group names from the report, checks the current data and permissions again, and rejects invalid references. A changed report may require a retry. Review the interpretation against the source, especially when the report contains more groups than the model reviewed.
 
 Without a configured AI provider, **Explore reports** offers manual **Quick view** charts with local calculations, refresh and drill-down. These views use predefined summaries.
 
@@ -38,6 +38,6 @@ The function owner controls **AI assistant** under **Administration → Enterpri
 
 For a saved report, the author sees their own saved version and other readers see the published version they can access. If that version changes or is withdrawn, reopen the report. Previews and temporary views are labelled separately. The Finance dashboard explanation uses the review month and selected cost centre with the current account classification.
 
-Select the Daywide logo to start fresh. Open [History](ask-question/history.png) to find a [previous chat](ask-question/conversation.png) and its draft. Chats are local to the browser where you started them. [See the mobile layout](ask-question/conversation-mobile.png). In the same tab, Daywide checks access and reads the report again before showing an unchanged chart and its original analysis. Charts and source records stay out of browser storage and subsequent general chat requests. After a reload or a data change, use **Refresh data** for a new analysis. If the selection contained record names, ask again to restore the scope.
+Select the Good Assembly logo to start fresh. Open [History](ask-question/history.png) to find a [previous chat](ask-question/conversation.png) and its draft. Chats are local to the browser where you started them. [See the mobile layout](ask-question/conversation-mobile.png). In the same tab, Good Assembly checks access and reads the report again before showing an unchanged chart and its original analysis. Charts and source records stay out of browser storage and subsequent general chat requests. After a reload or a data change, use **Refresh data** for a new analysis. If the selection contained record names, ask again to restore the scope.
 
 The provider receives the conversation, available report fields and relevant settings. For an analysis or refresh, it also receives aggregate figures with group identifiers in place of record labels. The manager breakdown distinguishes managers and other staff. Saved titles, available filter values, case details and underlying source rows stay local. Avoid sensitive details in your questions. Small groups can reveal information even when labels are hidden.

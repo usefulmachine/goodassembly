@@ -340,7 +340,7 @@ test("Find resources validates active agents, preserves existing links and only 
   for (const value of [inactive, foreign, "Internal instructions", "Unfinished setup", "External setup"])
     assert.ok(!prompt.includes(value));
   assert.deepEqual(readDepartmentMap(member, id, saved.id).map, original);
-  const again = await suggestProcessMap(member, id, { ...input, conversation: { history: [], proposal: expected } },
+  const again = await suggestProcessMap(member, id, { ...input, description: "Find Good Assembly resources", conversation: { history: [], proposal: expected } },
     [], AbortSignal.timeout(3000));
   assert.equal(again.result.map, null);
   assert.ok("discovery" in again.result);

@@ -87,7 +87,7 @@ function SkillWorksheet({ skill, context, aiAvailable }: {
       if (!response.ok || !result.sections) { setError(result.error || "Could not prepare suggestions. Try again."); return; }
       setSuggestions(result.sections);
       setNotice("Review the suggestions against the quotes before using them.");
-    } catch { setError("Could not reach Daywide. Your inputs and draft are still here."); }
+    } catch { setError("Could not reach Good Assembly. Your inputs and draft are still here."); }
     finally { setPending(false); }
   }
 

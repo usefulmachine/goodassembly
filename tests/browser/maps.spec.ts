@@ -106,7 +106,7 @@ test("Processes creates, edits and reimports Markdown maps with department acces
   await expect(page.getByText("Saved draft", { exact: true })).toBeVisible();
 });
 
-test("Ask Daywide keeps a map brief editable when AI is offline and never repeats it on refresh", async ({ workspace: w, signIn }) => {
+test("Ask Good Assembly keeps a map brief editable when AI is offline and never repeats it on refresh", async ({ workspace: w, signIn }) => {
   const page = await signIn(w.worker);
   const description = "# Visitor entry\n- Check in\n- Issue a badge\n- Check out";
   // Restore a prior chat in a workspace whose provider has since been disabled.
@@ -486,13 +486,13 @@ test("enhance a process starts one saved-map preview from table chat and keeps f
   await withChatFixture(w.owner, async () => {
     await page.goto("/work");
     await expect(page.getByText("Journal headers", { exact: true })).toBeVisible();
-    const composer = page.getByLabel("Message Daywide", { exact: true });
+    const composer = page.getByLabel("Message Good Assembly", { exact: true });
     await composer.fill(description);
     await composer.press("Enter");
     const chat = page.getByRole("region", { name: "Map chat" });
     await expect(chat.getByText("Added badge preparation.")).toBeVisible();
     await expect(page.locator("#ai-sidebar")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Ask Daywide" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Ask Good Assembly" })).toHaveCount(0);
     expect(new URL(page.url()).pathname).toBe(`/modules/${w.people.id}/maps/${saved.id}`);
     expect(page.url()).not.toContain("hire");
     expect(requests).toEqual([{ mapId: saved.id, revision: 1, description, conversation: { history: [] } }]);
@@ -520,7 +520,7 @@ test("Home starts a revision after department selection and a second request pro
   const saved = saveDepartmentMap(w.worker, w.people.id, null, 0, map);
   saveDepartmentMap(w.worker, w.ops.id, null, 0, map);
   const page = await signIn(w.worker);
-  const composer = page.getByLabel("Message Daywide", { exact: true });
+  const composer = page.getByLabel("Message Good Assembly", { exact: true });
   let requests = 0;
   await page.route("**/api/department-map/*/suggest", async (route) => {
     requests++;
@@ -556,7 +556,7 @@ test("a single start offers a linked next step and one process assistant", async
   await page.setViewportSize({ width: 1440, height: 900 });
   await withChatFixture(w.owner, async () => {
     await page.goto("/maps");
-    await expect(button("Ask Daywide")).toHaveCount(0);
+    await expect(button("Ask Good Assembly")).toHaveCount(0);
     await page.getByRole("link", { name: "New hire", exact: true }).click();
     await expect(button("Improve with AI")).toBeVisible();
   });
@@ -598,7 +598,7 @@ test("a single start offers a linked next step and one process assistant", async
 test("Processes keeps workspace chat drafts on Home", async ({ workspace: w, signIn }) => {
   const page = await signIn(w.worker);
   await page.setViewportSize({ width: 1440, height: 900 });
-  const message = page.getByLabel("Message Daywide", { exact: true });
+  const message = page.getByLabel("Message Good Assembly", { exact: true });
   const draft = "Keep this workspace draft";
   await withChatFixture(w.owner, async () => {
     await page.goto("/");
@@ -783,7 +783,7 @@ test("Home resolves live tools, work and approval routing with role-specific GL 
       expect(result.source).toBe("workspace");
       return result;
     };
-    const box = page.getByLabel("Message Daywide", { exact: true });
+    const box = page.getByLabel("Message Good Assembly", { exact: true });
     await box.fill("how can I view a GL report");
     await box.press("Enter");
     await page.getByRole("link", { name: /General ledger balances/ }).click();

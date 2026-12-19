@@ -6,9 +6,9 @@ test("the logo starts fresh from Home and the drawer, while History restores the
   saveAiApiKey(w.owner,"browser-fixture-only-no-provider");
   try {
     const page=await signIn(w.owner);
-    const dialog=page.getByRole("dialog",{name:"Ask Daywide"});
-    const box=dialog.getByLabel("Message Daywide",{exact:true});
-    const logo=page.getByRole("link",{name:"Daywide home",exact:true});
+    const dialog=page.getByRole("dialog",{name:"Ask Good Assembly"});
+    const box=dialog.getByLabel("Message Good Assembly",{exact:true});
+    const logo=page.getByRole("link",{name:"Good Assembly home",exact:true});
     const history=dialog.getByRole("button",{name:"Conversation history"});
     const messages=dialog.getByRole("log");
     const requests:string[][]=[];
@@ -20,7 +20,7 @@ test("the logo starts fresh from Home and the drawer, while History restores the
     const promptCheck=dialog.getByRole("button",{name:"Check my prompt"});
     await expect(logo.locator("img")).toBeVisible();
     await expect(history).toBeVisible();
-    await expect(dialog.locator(".ai-sidebar-header")).not.toContainText(/Ask Daywide|New chat/);
+    await expect(dialog.locator(".ai-sidebar-header")).not.toContainText(/Ask Good Assembly|New chat/);
     await expect(chatLogos).toHaveCount(0);
     await box.fill("Review my budget");
     await expect(promptCheck).toHaveCount(0);
@@ -42,9 +42,9 @@ test("the logo starts fresh from Home and the drawer, while History restores the
     await expect(box).toHaveValue("Compare the accounts");
     await page.getByRole("link",{name:"Tools",exact:true}).first().click();
     await page.waitForURL("**/tools");
-    await page.getByRole("button",{name:"Ask Daywide",exact:true}).click();
+    await page.getByRole("button",{name:"Ask Good Assembly",exact:true}).click();
     await expect(box).toHaveValue("Compare the accounts");
-    await expect(dialog.locator(".ai-sidebar-header")).not.toContainText("Ask Daywide");
+    await expect(dialog.locator(".ai-sidebar-header")).not.toContainText("Ask Good Assembly");
     await box.fill("Keep the new draft");
     await expect(chatLogos).toHaveCount(0);
     await expect(promptCheck).toHaveCount(0);
@@ -69,8 +69,8 @@ test("history checks report access and data before restoring a chart in the same
   const {createTeamAction}=await import("../../src/lib/team-tools");
   const {setDomainMember}=await import("../../src/lib/workflow");
   const page=await signIn(w.worker);
-  const dialog=page.getByRole("dialog",{name:"Ask Daywide"});
-  const logo=page.getByRole("link",{name:"Daywide home",exact:true});
+  const dialog=page.getByRole("dialog",{name:"Ask Good Assembly"});
+  const logo=page.getByRole("link",{name:"Good Assembly home",exact:true});
   const answer=dialog.getByRole("region",{name:"Answer"});
   const back=async()=>{
     await dialog.getByRole("button",{name:"Conversation history"}).click();
@@ -104,7 +104,7 @@ test("resuming an AI chart reuses the finding after a local read without another
   saveAiApiKey(w.owner,"browser-fixture-only-no-provider");
   try {
     const page=await signIn(w.worker);
-    const dialog=page.getByRole("dialog",{name:"Ask Daywide"});
+    const dialog=page.getByRole("dialog",{name:"Ask Good Assembly"});
     const answer=dialog.getByRole("region",{name:"Answer"});
     const data=previewReport(w.worker,initialDefinition({key:"people",kind:"people"}),"question");
     let calls=0;
@@ -124,7 +124,7 @@ test("resuming an AI chart reuses the finding after a local read without another
     await expect(dialog.getByRole("button",{name:"Latest message"})).toBeHidden();
     const speaker=dialog.locator(".ai-sidebar-assistant .ai-sidebar-turn > strong").last();
     expect((await answer.locator(".aq-insight h2").boundingBox())?.x).toBe((await speaker.boundingBox())?.x);
-    await page.getByRole("link",{name:"Daywide home",exact:true}).click();
+    await page.getByRole("link",{name:"Good Assembly home",exact:true}).click();
     await dialog.getByRole("button",{name:"Conversation history"}).click();
     await dialog.getByRole("button",{name:/Analyse my data and show/}).first().click();
     await expect(answer).toContainText("Headcount across the directory");
@@ -142,8 +142,8 @@ test("owner reviews, edits and applies job titles inline without persisting the 
     const page=await signIn(w.owner);
     const errors:string[]=[];
     page.on("pageerror",error=>errors.push(error.message));
-    const dialog=page.getByRole("dialog",{name:"Ask Daywide"});
-    const box=dialog.getByLabel("Message Daywide",{exact:true});
+    const dialog=page.getByRole("dialog",{name:"Ask Good Assembly"});
+    const box=dialog.getByLabel("Message Good Assembly",{exact:true});
     const draft=titleTargets(w.owner,{names:[w.manager.name,w.worker.name],count:2});
     const rows=draft.rows.map(row=>({...row,jobTitle:"Sample suggested title"}));
     await page.route("**/api/home-chat",route=>route.fulfill({json:{source:"ai",answer:"Review job titles.",
@@ -183,8 +183,8 @@ test("a reporting change needs an explicit Apply and stays out of stored preview
   saveAiApiKey(w.owner,"browser-fixture-only-no-provider");
   try {
     const page = await signIn(w.owner);
-    const chat = page.getByRole("dialog",{name:"Ask Daywide"});
-    const box = chat.getByLabel("Message Daywide",{exact:true});
+    const chat = page.getByRole("dialog",{name:"Ask Good Assembly"});
+    const box = chat.getByLabel("Message Good Assembly",{exact:true});
     await page.route("**/api/home-chat",route => route.fulfill({json:{source:"ai",answer:"Review this change.",reportingDraft}}));
     async function ask() {
       await box.fill(employee+" reports to "+w.owner.name);

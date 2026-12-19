@@ -32,7 +32,7 @@ type Plan=z.infer<typeof analysisPlan>;
 export const analysisGuide=[
   "You can analyse live workspace data. For ordinary conversation, navigation, instructions or app work set analysis to null.",
   "For questions about actual records, totals, breakdowns, anomalies, comparisons or an open report, use analysis. This includes short follow-ups to a prior clarification or report.",
-  "Select a source and plan a supported read using the analytics catalog. Set all workspace actions to null, false or empty. Do not answer from memory. Daywide will execute the plan and supply evidence separately.",
+  "Select a source and plan a supported read using the analytics catalog. Set all workspace actions to null, false or empty. Do not answer from memory. Good Assembly will execute the plan and supply evidence separately.",
   "Use source current for the selected report, preserving its scope and filters. For an unrelated new topic select a fresh available source. For a saved report without a selected view use saved with null design to request the report picker.",
   "Set useHighlight true ONLY when the user asks to zoom in on the previously cited group (that team, that driver, the highlighted group). Use source current, change the grouping if needed, and omit the highlighted value from picks. For a general regrouping or comparison keep useHighlight false.",
   "For a new source default to all records, highest first, and latest month. Use only explicitly requested picks. Follow these design rules only for analysis:",

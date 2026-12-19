@@ -33,12 +33,12 @@ The [country](../tools/hris/data/countries.json), [region](../tools/hris/data/re
 2. In **Employment**, select an employee and set **Balances at** to the review date. The first employment record must start on the actual continuous service date. Verify eligibility, the work pattern and earlier credits, including opening balances. Use **Credit annual leave** to post the displayed hours. The employee sees the credit and policy version in **My employment and calendar**. Only posted credits affect available hours, projections and liability.
 3. Review each service year separately. The schedule is stored in `hr_service_plans` and `hr_service_bands`. Each confirmed credit links an adjustment to its terms, policy and service period through `hr_service_grants`. Issued pay periods remain locked. Later terms and rules cannot replace those used by a recorded grant.
 
-| Schedule | How Daywide calculates the proposed credit |
+| Schedule | How Good Assembly calculates the proposed credit |
 | --- | --- |
 | Japan | At six months and each annual anniversary after that, use the applicable days multiplied by ordinary hours per day. HR checks at least 80% attendance. The general schedule covers at least five working days or 30 hours per week. |
 | Singapore | After three months, multiply the approved annual days by completed months in the current service year divided by 12. Round half days up, multiply by ordinary daily hours and subtract service credits already posted for that year. The credit date is the selected balance date. For a year ending on 13 March, select 13 March to include all 12 months. |
 
-The calculation assumes uniform scheduled days. A missing anniversary date rolls to the first of the next month. Use **Adjust leave** for irregular rosters, shorter Japanese schedules, Singapore part-time work or unpaid absences, prior manual adjustments, mid-period rule or term changes, and incomplete service histories. Verify eligibility outside Daywide. Leave grants do not run in the background.
+The calculation assumes uniform scheduled days. A missing anniversary date rolls to the first of the next month. Use **Adjust leave** for irregular rosters, shorter Japanese schedules, Singapore part-time work or unpaid absences, prior manual adjustments, mid-period rule or term changes, and incomplete service histories. Verify eligibility outside Good Assembly. Leave grants do not run in the background.
 
 ## Reference checks
 

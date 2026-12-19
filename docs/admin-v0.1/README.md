@@ -1,4 +1,4 @@
-# Daywide Admin v0.1 · Review People access
+# Good Assembly Admin v0.1 · Review People access
 
 [Watch the walkthrough (1 min 43 sec)](v0.1.mp4) · [Timed captions](v0.1.srt) · [Browser regression](../../tests/browser/account.spec.ts)
 

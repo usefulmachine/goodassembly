@@ -14,7 +14,7 @@ The [desktop preview](report-builder/preview.png), [phone preview](report-builde
 
 ## Explain a report
 
-Select **Explain this report** to add an answer to the current [Ask Daywide conversation](ask-question.md) beside the report. The assistant uses the report version you can read or the preview you are working on. Its chart can illustrate a different aspect of the same records. For example, a comparison of actuals and budget can be explained with a bar chart of each cost centre’s variance. The report stays unchanged.
+Select **Explain this report** to add an answer to the current [Ask Good Assembly conversation](ask-question.md) beside the report. The assistant uses the report version you can read or the preview you are working on. Its chart can illustrate a different aspect of the same records. For example, a comparison of actuals and budget can be explained with a bar chart of each cost centre’s variance. The report stays unchanged.
 
 ## Explore a chart
 
@@ -56,10 +56,10 @@ Every save creates a private version. Only the author can edit it. The author ca
 
 My cases reports with specific request forms selected must stay private. To share a report, remove those selections before publishing. Readers can filter by their own accessible forms.
 
-Readers see the last published version, calculated with their own permissions. An author can save a newer draft without changing the published version. Readers can make their own private copy. An administrator for the source can withdraw a publication. Daywide records who saved, published or withdrew each version and rejects updates based on a stale revision.
+Readers see the last published version, calculated with their own permissions. An author can save a newer draft without changing the published version. Readers can make their own private copy. An administrator for the source can withdraw a publication. Good Assembly records who saved, published or withdrew each version and rejects updates based on a stale revision.
 
-The report stores one source and its display settings. Opening or refreshing it reads Daywide data on demand. There is no scheduled import or cross-source join.
+The report stores one source and its display settings. Opening or refreshing it reads Good Assembly data on demand. There is no scheduled import or cross-source join.
 
 ## AI and privacy
 
-AI drafting uses the configured server provider. The provider receives the request, title, source type, supported settings and current design including the preset, numeric bounds and dates. Leave sensitive information out of the request and title. Daywide matches names and codes from the request locally. It does not send source rows, lists of available values or saved selections from those lists to the provider. AI can suggest supported settings or ask for clarification. It cannot publish, grant access or run arbitrary queries. The manual editor remains available when AI is unavailable.
+AI drafting uses the configured server provider. The provider receives the request, title, source type, supported settings and current design including the preset, numeric bounds and dates. Leave sensitive information out of the request and title. Good Assembly matches names and codes from the request locally. It does not send source rows, lists of available values or saved selections from those lists to the provider. AI can suggest supported settings or ask for clarification. It cannot publish, grant access or run arbitrary queries. The manual editor remains available when AI is unavailable.

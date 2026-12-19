@@ -16,7 +16,7 @@ import { withWorkOrigin } from "@/lib/work-navigation";
 import { workDate } from "@/lib/team-tools";
 import { WorkDeadline } from "./work-deadline";
 import { NavIcon } from "./sidebar-icons";
-import { AiWorkspace, AskDaywideButton, DaywideHomeLink } from "./ai-sidebar";
+import { AiWorkspace, AskAssistantButton, BrandHomeLink } from "./ai-sidebar";
 import { sidebarSettings } from "@/lib/sidebar";
 import { SidebarLinks, CustomiseSidebar } from "./sidebar-shortcuts";
 import { WorkspaceNavigation } from "./workspace-navigation";
@@ -49,7 +49,7 @@ function WorkspaceActions({ attentionCount, showAssistant, mobile = false }: {
       {attentionCount > 0 && <span className="workspace-alert-count" aria-hidden="true">{attentionCount > 99 ? "99+" : attentionCount}</span>}
       <span className="workspace-action-tooltip" aria-hidden="true">Needs action</span>
     </Link>
-    {showAssistant && <AskDaywideButton compact />}
+    {showAssistant && <AskAssistantButton compact />}
   </div>;
 }
 
@@ -75,7 +75,7 @@ export async function Shell({ actor, section, children }: { actor: Actor; sectio
     <a className="skip-link" href="#main-content">Skip to main content</a>
     <header className="topbar">
       <div className="topbar-inner">
-        <DaywideHomeLink actorId={assistant ? actor.id : undefined} />
+        <BrandHomeLink actorId={assistant ? actor.id : undefined} />
         <WorkspaceActions attentionCount={assigned.length} showAssistant={showAssistant} mobile />
         <WorkspaceNavigation key={section}>
           <Link href="/" aria-label="Home" aria-current={section === "home" ? "page" : undefined}><NavIcon name="home" /><span className="workspace-nav-label">Home</span></Link>

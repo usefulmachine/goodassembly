@@ -25,7 +25,7 @@ export function toolDirectory(actor: Actor): DirectoryTool[] {
   return [
     ...(assistantEnabled() ? [{id:"ask-a-question",name:"Ask a question",href:"/tools/ask-a-question",
       description:"Explain a report, see the key finding in a chart and check the records behind it.",
-      searchTerms:["enterprise","assistant","Ask Daywide","reports","sources","analytics","charts","headcount","expenses"]}] : []),
+      searchTerms:["enterprise","assistant","Ask Good Assembly","reports","sources","analytics","charts","headcount","expenses"]}] : []),
     ...(reportBuilderEnabled() ? [{id:"report-builder",name:"AI report builder",href:reportPath,
       description:"Build a live report from records you can access. Draft with AI or choose fields yourself.",
       searchTerms:["enterprise","reporting","analytics","charts","headcount","reports"]}] : []),

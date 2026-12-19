@@ -79,7 +79,7 @@ test("compact employee actions open accessible dialogs and select the newly crea
   await page.keyboard.press("Escape");
   await expect(add).toBeFocused();
   await page.getByRole("button", {name:"Create account", exact:true}).click();
-  const account = page.getByRole("dialog", {name:"Create a Daywide account"});
+  const account = page.getByRole("dialog", {name:"Create a Good Assembly account"});
   await expect(account).toBeVisible();
   const name = "Local Admin " + w.suffix;
   await account.getByLabel("Name", {exact:true}).fill(name);

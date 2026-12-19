@@ -78,7 +78,7 @@ export default async function AdminPage() {
       <section className="panel content-panel" aria-labelledby="admin-tools-title">
         <h2 id="admin-tools-title">Enterprise tools</h2>
         <h3>AI assistant · {assistant ? "On" : "Off"}</h3>
-        <p className="muted">On by default for signed-in users. Controls Ask Daywide on Home, the chat sidebar and Ask a question.
+        <p className="muted">On by default for signed-in users. Controls Ask Good Assembly on Home, the chat sidebar and Ask a question.
           Turning it off keeps local history and leaves the report builder and other AI tools unchanged.</p>
         <form action={assistantSetting}>
           <button className="button button-secondary" name="enabled" value={assistant ? "off" : "on"}>

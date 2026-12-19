@@ -8,7 +8,7 @@ test("Ask a question uses live charts and source permissions even without a prov
   await page.goto("/tools");
   await page.getByRole("link",{name:"Ask a question",exact:true}).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole("dialog",{name:"Ask Daywide"})).toBeVisible();
+  await expect(page.getByRole("dialog",{name:"Ask Good Assembly"})).toBeVisible();
   await page.getByRole("button",{name:"Explore reports"}).click();
   await expect(page.getByLabel("Data source")).toHaveCount(0);
   await page.getByRole("button",{name:/Who has overdue actions/}).click();
@@ -48,7 +48,7 @@ test("Assistant runs in Home and the sidebar, and its enterprise switch protects
   await expect(home.locator(".rb-chart svg")).toBeVisible();
   await expect(home.getByRole("button",{name:"Back to chat"})).toHaveCount(0);
   await member.goto("/tools");
-  await member.getByRole("button",{name:"Ask Daywide",exact:true}).click();
+  await member.getByRole("button",{name:"Ask Good Assembly",exact:true}).click();
   await home.getByRole("button",{name:"Explore reports",exact:true}).click();
   await home.getByRole("button",{name:/How many people/}).click();
   await expect(home.locator(".rb-chart svg")).toBeVisible();
@@ -61,7 +61,7 @@ test("Assistant runs in Home and the sidebar, and its enterprise switch protects
     await expect(home.getByRole("alert")).toContainText(/unavailable/);
     await member.goto("/tools");
     await expect(member.getByRole("link",{name:"Ask a question",exact:true})).toHaveCount(0);
-    await expect(member.getByRole("button",{name:"Ask Daywide"})).toHaveCount(0);
+    await expect(member.getByRole("button",{name:"Ask Good Assembly"})).toHaveCount(0);
     await expect(member.getByRole("link",{name:"AI report builder",exact:true})).toBeVisible();
     await member.goto("/tools/ask-a-question");
     await expect(member.getByRole("heading",{name:"Page unavailable"})).toBeVisible();
@@ -74,7 +74,7 @@ test("Assistant runs in Home and the sidebar, and its enterprise switch protects
     await expect(owner.getByRole("button",{name:"Turn off AI assistant"})).toBeVisible();
   }
   await member.goto("/tools/ask-a-question");
-  await expect(member.getByRole("dialog",{name:"Ask Daywide"})).toBeVisible();
+  await expect(member.getByRole("dialog",{name:"Ask Good Assembly"})).toBeVisible();
 });
 
 test("a report explanation cites the saved version and drills into its evidence",async({workspace:w,signIn})=>{
@@ -146,9 +146,9 @@ test("model clarification, streamed report review and regular chat share one com
   saveAiApiKey(w.owner,"browser-fixture-only-no-provider");
   try {
     const page=await signIn(w.worker);
-    const dialog=page.getByRole("dialog",{name:"Ask Daywide"});
+    const dialog=page.getByRole("dialog",{name:"Ask Good Assembly"});
     const log=dialog.getByRole("log",{name:"Conversation"});
-    const composer=dialog.getByLabel("Message Daywide",{exact:true});
+    const composer=dialog.getByLabel("Message Good Assembly",{exact:true});
     const send=async(text:string)=>{await composer.fill(text);await composer.press("Enter");};
     const {initialDefinition}=await import("../../src/lib/report-fields");
     const {previewReport}=await import("../../src/lib/report-data");

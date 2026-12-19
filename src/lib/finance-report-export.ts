@@ -76,7 +76,7 @@ async function document(r: FinancialReport) {
     footer:(page,count) => ({text:`${r.title}    /    ${r.period}                                          ${page} of ${count}`,
       alignment:"right",margin:[32,10,32,0],fontSize:8}),
     content:[
-      {text:"DAYWIDE    /    FINANCE",color:"#"+accent,bold:true,fontSize:9,characterSpacing:1},
+      {text:"GOOD ASSEMBLY    /    FINANCE",color:"#"+accent,bold:true,fontSize:9,characterSpacing:1},
       {text:r.title,bold:true,fontSize:22,margin:[0,6,0,3]},
       {text:r.scope,fontSize:10,margin:[0,0,0,14]},
       {table:{headerRows:1,dontBreakRows:true,widths:["*",...r.columns.map(()=>"auto" as const)],body:[head,...body]},
